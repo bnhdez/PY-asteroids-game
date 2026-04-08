@@ -13,15 +13,18 @@ def main():
     y = SCREEN_HEIGHT / 2
     player = Player(x, y)
     while True:
-        log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 return
+        dt = clock.tick(60) / 1000.0  # frame time in seconds
+        player.update(dt)
+
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(60) / 1000.0  # frame time in seconds
+        
+        log_state()
         print(f"Frame time (dt): {dt:.4f} seconds")
 
 if __name__ == "__main__":
