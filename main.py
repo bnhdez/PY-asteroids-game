@@ -77,11 +77,18 @@ def main():
         updatable.update(dt)
         # player.update(dt)  # Individual player update (currently handled by group)
 
+        # Check for collisions between player and asteroids
         for asteroid in asteroids:
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            # Check for collisions between shots and asteroids
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
 
         # Clear screen with black background
         screen.fill("black")
