@@ -5,9 +5,10 @@ This module contains the main game loop and initialization for the Asteroids gam
 It handles Pygame setup, sprite management, and the core game update/render cycle.
 """
 
+import sys
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT  # Game screen dimensions
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -71,6 +72,12 @@ def main():
         # Update all game objects that need time-based changes
         updatable.update(dt)
         # player.update(dt)  # Individual player update (currently handled by group)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
 
         # Clear screen with black background
         screen.fill("black")
