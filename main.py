@@ -12,6 +12,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     """
@@ -37,6 +38,7 @@ def main():
     updatable = pygame.sprite.Group()  # Objects that change over time
     drawable = pygame.sprite.Group()   # Objects that need to be rendered
     asteroids = pygame.sprite.Group()  # Group for asteroid objects
+    shots = pygame.sprite.Group()     # Group for shot objects
     
     # Set Player class to automatically add instances to these groups
     Player.containers = (updatable, drawable)
@@ -45,6 +47,8 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
 
     AsteroidField.containers = (updatable)  # AsteroidField only needs updating, not drawing
+
+    Shot.containers = (shots, updatable, drawable)  # Shots need updating and drawing
 
     # Create AsteroidField object
     asteroid_field = AsteroidField()
