@@ -88,7 +88,7 @@ def main():
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()  # Split asteroid into smaller pieces or destroy it
 
         # Clear screen with black background
         screen.fill("black")
