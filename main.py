@@ -9,6 +9,8 @@ import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT  # Game screen dimensions
 from logger import log_state
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
     """
@@ -33,9 +35,18 @@ def main():
     # Sprite groups for game objects that need updating and drawing
     updatable = pygame.sprite.Group()  # Objects that change over time
     drawable = pygame.sprite.Group()   # Objects that need to be rendered
+    asteroids = pygame.sprite.Group()  # Group for asteroid objects
     
     # Set Player class to automatically add instances to these groups
     Player.containers = (updatable, drawable)
+
+    # Set Asteroid class to automatically add instances to these groups
+    Asteroid.containers = (asteroids, updatable, drawable)
+
+    AsteroidField.containers = (updatable)  # AsteroidField only needs updating, not drawing
+
+    # Create AsteroidField object
+    asteroid_field = AsteroidField()
     
     # Create player object at center position
     player = Player(x, y)
